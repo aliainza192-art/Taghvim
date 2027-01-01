@@ -22,9 +22,13 @@ jobs:
       - name: Build calendar web app
         shell: pwsh
         run: |
-          npm install
+          $ErrorActionPreference = 'Stop'
+          npm install --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'npm install failed' }
           npm run optimize:images
+          if ($LASTEXITCODE -ne 0) { throw 'Image optimization failed' }
           npm run build:windows
+          if ($LASTEXITCODE -ne 0) { throw 'Windows web build failed' }
           New-Item -ItemType Directory -Force windows-mobile/Taghvim.WindowsMobile/Web | Out-Null
           Copy-Item -Path dist/* -Destination windows-mobile/Taghvim.WindowsMobile/Web -Recurse -Force
       - uses: microsoft/setup-msbuild@v2
