@@ -21,9 +21,9 @@
         <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#101820" />
       </uap:VisualElements>
       <Extensions>
-        <uap:Extension Category="windows.backgroundTasks" EntryPoint="Taghvim.WindowsMobile.TileRefreshTask">
-          <uap:BackgroundTasks><uap:Task Type="timer" /></uap:BackgroundTasks>
-        </uap:Extension>
+        <Extension Category="windows.backgroundTasks" EntryPoint="Taghvim.WindowsMobile.TileRefreshTask">
+          <BackgroundTasks><Task Type="timer" /></BackgroundTasks>
+        </Extension>
       </Extensions>
     </Application>
   </Applications>
