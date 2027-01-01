@@ -37,7 +37,7 @@ jobs:
         run: |
           msbuild windows-mobile/Taghvim.WindowsMobile.sln /restore /m /p:Configuration=Release /p:Platform=ARM /p:AppxBundle=Never /p:AppxPackageSigningEnabled=false /p:UapAppxPackageBuildMode=SideloadOnly
       - name: Upload package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: taghvim-windows-mobile-arm
           path: |
