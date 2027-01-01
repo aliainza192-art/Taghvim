@@ -1,8 +1,11 @@
+using System;
 using System.Threading.Tasks;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.Background;
 using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
 
 namespace Taghvim.WindowsMobile
 {
