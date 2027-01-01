@@ -34,7 +34,7 @@
     <Compile Include="TileRefreshTask.cs" />
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator></ApplicationDefinition>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
-    <Content Include="Package.appxmanifest" />
+    <AppxManifest Include="Package.appxmanifest" />
     <Content Include="Web\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="Assets\*.*" />
   </ItemGroup>
