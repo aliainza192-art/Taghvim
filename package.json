@@ -15,7 +15,8 @@
     "test:unit": "node --import tsx --test tests/*.test.mjs",
     "predev": "npm run optimize:images",
     "prebuild": "npm run optimize:images",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "build:windows": "vite build --base=./ && node scripts/cleanup-build-assets.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
