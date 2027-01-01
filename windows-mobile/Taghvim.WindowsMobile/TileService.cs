@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Xml.Linq;
+using Windows.Data.Xml.Dom;
 using Windows.UI.Notifications;
 
 namespace Taghvim.WindowsMobile
@@ -29,7 +30,7 @@ namespace Taghvim.WindowsMobile
                 var date = ToFa(day) + " " + Months[month - 1] + " " + ToFa(year);
                 var weekday = Weekdays[(int)now.DayOfWeek];
                 var clock = ToFa(now.ToString("HH:mm"));
-                var xml = BuildTileXml(date, weekday, clock, now);
+                var xml = BuildTileXml(date, weekday, clock);
                 var notification = new TileNotification(xml)
                 {
                     ExpirationTime = DateTimeOffset.Now.AddDays(1)
@@ -39,18 +40,21 @@ namespace Taghvim.WindowsMobile
             catch { }
         }
 
-        private static XDocument BuildTileXml(string date, string weekday, string clock, DateTime now)
+        private static XmlDocument BuildTileXml(string date, string weekday, string clock)
         {
-            return new XDocument(
+            var payload = new XDocument(
                 new XElement("tile",
                     new XElement("visual", new XAttribute("branding", "name"),
-                        Binding("TileSmall", date, weekday, clock, now),
-                        Binding("TileMedium", date, weekday, clock, now),
-                        Binding("TileWide", date, weekday, clock, now),
-                        Binding("TileLarge", date, weekday, clock, now))));
+                        Binding("TileSmall", date, weekday, clock),
+                        Binding("TileMedium", date, weekday, clock),
+                        Binding("TileWide", date, weekday, clock),
+                        Binding("TileLarge", date, weekday, clock))));
+            var xml = new XmlDocument();
+            xml.LoadXml(payload.ToString(SaveOptions.DisableFormatting));
+            return xml;
         }
 
-        private static XElement Binding(string template, string date, string weekday, string clock, DateTime now)
+        private static XElement Binding(string template, string date, string weekday, string clock)
         {
             return new XElement("binding", new XAttribute("template", template),
                 new XElement("text", new XAttribute("hint-style", "subtitle"), "تقویم جلالی"),
